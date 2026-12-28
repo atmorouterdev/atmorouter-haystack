@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atmorouter-haystack"
+version = "0.1.0"
+description = "Haystack chat generator for the AtmoRouter OpenAI-compatible API."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AtmoRouter", email = "admin@atmorouter.dev" }]
+keywords = ["atmorouter", "haystack", "llm", "chat-completions"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = ["haystack-ai>=3.5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio>=0.24", "build", "twine"]
+
+[project.urls]
+Homepage = "https://atmorouter.dev"
+Documentation = "https://atmorouter.dev/docs"
+Repository = "https://github.com/atmorouterdev/atmorouter-haystack"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/haystack_integrations"]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not live'"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: calls the AtmoRouter API and requires ATMOROUTER_API_KEY"]
